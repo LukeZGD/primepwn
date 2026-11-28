@@ -213,13 +213,15 @@ static const uint32_t constants_574_4[] = {
         0x47db, //# 22 - image3_load_fail
 };
 
+static uint64_t selected_ecid;
+
 int acquire_device(irecv_client_t *client) {
     irecv_error_t err;
 
     for (int i = 0; i < 5; i++) {
         printf("Acquiring device handle.\n");
 
-        err = irecv_open_with_ecid(client, 0);
+        err = irecv_open_with_ecid(client, selected_ecid);
         if (err == IRECV_E_UNSUPPORTED) {
             fprintf(stderr, "ERROR: %s\n", irecv_strerror(err));
             return -1;
@@ -941,6 +943,15 @@ int nor_dump(irecv_client_t client, int save_backup) {
 }
 
 int main(int argc, char* argv[]) {
+    if (argc >= 3 && strcmp(argv[argc - 2], "--ecid") == 0) {
+        char *end = NULL;
+        selected_ecid = strtoull(argv[argc - 1], &end, 0);
+        if (!selected_ecid || !end || *end) {
+            fprintf(stderr, "ERROR: Invalid ECID.\n");
+            return -1;
+        }
+        argc -= 2;
+    }
     int ret;
     int (*exploit_func)(irecv_client_t client) = NULL;
     printf("*** primepwn by LukeZGD ***\n");
