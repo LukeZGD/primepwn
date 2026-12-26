@@ -1,7 +1,7 @@
-name: Compile primepwn
+name: Compile irecoverycheck
 on: [push]
 jobs:
-  primepwn-linux:
+  irecoverycheck-linux:
     strategy:
       matrix:
         arch:
@@ -19,23 +19,23 @@ jobs:
       - name: Run compile script
         run: ./compile.sh
 
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: test
-          path: primepwn
+      # - name: Upload build artifact
+      #   uses: actions/upload-artifact@v7
+      #   with:
+      #     name: test
+      #     path: irecoverycheck
 
-      # - name: Zip primepwn
-      #   run: zip -r primepwn_linux-${{ matrix.arch.name }}.zip primepwn
-      #
-      # - name: Update latest release
-      #   env:
-      #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      #   run: |
-      #     gh release upload latest \
-      #       primepwn_linux-${{ matrix.arch.name }}.zip \
-      #       --clobber -R ${{ github.repository }}
-      #
-      #     gh release edit latest \
-      #       --title "Latest" \
-      #       --target ${{ github.sha }} -R ${{ github.repository }}
+      - name: Zip irecoverycheck
+        run: zip -r irecoverycheck_linux-${{ matrix.arch.name }}.zip irecoverycheck
+
+      - name: Update latest release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload latest \
+            irecoverycheck_linux-${{ matrix.arch.name }}.zip \
+            --clobber -R ${{ github.repository }}
+
+          gh release edit latest \
+            --title "Latest" \
+            --target ${{ github.sha }} -R ${{ github.repository }}

@@ -49,9 +49,9 @@ if [[ $(uname) == "Darwin" ]]; then
     export MACOSX_DEPLOYMENT_TARGET=10.11
 
     mkdir -p output/lib
-    gcc primepwn.c -o output/primepwn -lirecovery-1.0 -arch x86_64 -arch arm64
+    gcc irecoverycheck.c -o output/irecoverycheck -lirecovery-1.0 -arch x86_64 -arch arm64
 
-    limd "output/primepwn"
+    limd "output/irecoverycheck"
 
     cp $PREFIX/lib/libplist-$libplist_ver.dylib \
        $PREFIX/lib/libimobiledevice-glue-$limd_glue_ver.dylib \
@@ -131,15 +131,14 @@ elif [[ $OSTYPE == "linux"* ]]; then
     echo "Building libirecovery..."
     cd $FR_BASE
     cd libirecovery
-    cp ../../*.h include/
-    cp ../../primepwn.c tools/irecovery.c
+    cp ../../irecoverycheck.c tools/irecovery.c
     ./autogen.sh $CONF_ARGS $CC_ARGS
     make $JNUM
     sudo make $JNUM install
 
     cd $FR_BASE
     cd ..
-    cp $PREFIX/bin/irecovery primepwn
+    cp $PREFIX/bin/irecovery irecoverycheck
 fi
 
 echo "Done!"
